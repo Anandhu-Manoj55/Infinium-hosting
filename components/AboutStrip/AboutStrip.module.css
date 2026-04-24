@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   AboutStrip.module.css — Scoped styles for the "About the Programme" band
+   This strip sits between the Hero and Pillars sections. It uses a slightly
+   lighter navy background (--navy-mid) with a gold border on both edges
+   to visually separate it from its siblings.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Full-width band container */
+.aboutStrip {
+  background: var(--navy-mid);
+  /* Subtle gold hairlines on top & bottom to frame the strip */
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 52px 24px;
+  text-align: center;
+}
+
+/* ── Inner content constrained to a readable line length */
+.aboutInner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Section eyebrow — tiny spaced uppercase label in gold */
+.aboutEyebrow {
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+/* ── Body text in italic Cormorant — the editorial "voice" of the brand
+   <strong> tags inside are styled to switch off italic and increase weight */
+.aboutText {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.7;
+}
+
+/* Bold keywords rendered in upright white for emphasis contrast */
+.aboutText strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--white);
+}

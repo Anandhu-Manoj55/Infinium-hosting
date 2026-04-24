@@ -1,0 +1,74 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   GLOBAL STYLES — Infinium Affiliate Programme
+   Tailwind v4 is imported here. All shared design tokens (CSS variables) and
+   base resets that can't live in a module are defined here.
+───────────────────────────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+
+/* ── Design Tokens
+   These CSS custom properties are the single source of truth for the
+   colour palette used across every component module. */
+:root {
+  --navy:       #0f1b2d;           /* Primary page background */
+  --navy-mid:   #162035;           /* Slightly lighter navy for strip bg */
+  --gold:       #c9a84c;           /* Primary accent / brand gold */
+  --gold-light: #e2c47a;           /* Lighter gold for hover & highlights */
+  --gold-dim:   rgba(201,168,76,0.15); /* Translucent gold for hover fills */
+  --cream:      #f5f0e8;           /* Body text colour */
+  --white:      #ffffff;           /* Headlines */
+  --text-muted: rgba(245,240,232,0.55); /* Secondary / helper text */
+}
+
+/* ── Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth anchor scrolling across the whole document */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Body defaults
+   Font stack, background and text colour fall back to tokens so every
+   component inherits the right values without re-declaring them. */
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+}
+
+
+/* ── Global keyframes
+   Declared here so they are available to ALL component .module.css files
+   via cascade — CSS Modules can reference @keyframes from global scope. */
+
+/* Used by Hero elements to slide in from above */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Used by Pillar cards to slide in from below */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Used by the hero divider line to expand from centre */
+@keyframes scaleIn {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+/* Used by the scroll-CTA arrow icon */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}

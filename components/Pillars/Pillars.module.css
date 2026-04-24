@@ -1,0 +1,79 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Pillars.module.css — Scoped styles for the three programme pillars
+   Uses a flex row (wrapping on mobile) with staggered fadeUp animations
+   so each card enters with a slight delay from the one before it.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Flex container — centres the pillars horizontally and wraps on mobile */
+.pillars {
+  display: flex;
+  justify-content: center;
+  max-width: 860px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+  gap: 32px;
+  flex-wrap: wrap;
+  height: 0px;
+}
+
+/* ── Individual pillar card */
+.pillar {
+  flex: 1;
+  min-width: 200px;
+  max-width: 260px;
+  text-align: center;
+  /* Start invisible; the .pillarN utility classes below add the delay */
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* Staggered entry delays — each pillar card fades up slightly after the last */
+.pillar1 { animation-delay: 0.1s; }
+.pillar2 { animation-delay: 0.25s; }
+.pillar3 { animation-delay: 0.4s; }
+
+/* ── Circular icon badge with a thin gold border */
+.pillarIcon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* ── Pillar heading in Cormorant */
+.pillarTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+/* ── Descriptive body copy in muted cream */
+.pillarText {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+/* ── Mobile: tighten top margin, close gaps, stretch cards full-width */
+@media (max-width: 540px) {
+  .pillars {
+    margin-top:32px;
+    gap: 28px;
+   height: 0px;
+  }
+
+  .pillar {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: unset;
+  }
+}

@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Footer.module.css — Scoped styles for the site footer
+   Minimal, centred layout with the brand name, tagline, and contact links.
+   A single gold hairline at the top separates it from the form section.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Outer footer element */
+.footer {
+  border-top: 1px solid rgba(201, 168, 76, 0.12); /* very faint gold hairline */
+  padding: 36px 24px;
+  text-align: center;
+}
+
+/* ── Brand word-mark in large Cormorant */
+.footerBrand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+
+/* ── Italic tagline — tiny muted text beneath the brand name */
+.footerTagline {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* ── Horizontal link row — wraps gracefully on narrow viewports */
+.footerLinks {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+
+
+/* Individual contact / nav anchor */
+.footerLinks a {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* Gold highlight on hover */
+.footerLinks a:hover {
+  color: var(--gold);
+}
+
+
+@media (max-width: 768px) {
+  .footerLinks {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,150 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Hero.module.css — Scoped styles for the Hero section
+   Covers: full-viewport container, background overlay, content stack,
+   logo mark, headline, divider, sub-copy, and the scroll CTA button.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Outer container
+   Full-viewport height, centred column layout, clips the parallax bg */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  overflow: hidden;
+}
+
+/* ── Background layer
+   The actual image sits behind a two-layer gradient:
+   - top → body colour fade so the page feels continuous
+   - a soft radial gold glow near the bottom for warmth */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.88) 65%,
+      var(--navy) 100%
+    ),
+    url('../../public/Hero/image copy.png')
+      center / cover no-repeat;
+  z-index: 0;
+}
+
+/* Gold radial glow overlay — subtle warmth at the base of the hero */
+.heroBg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(201, 168, 76, 0.07) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Content wrapper — sits above the bg via z-index */
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+/* ── Circular logo mark with thin gold border */
+.logoMark {
+  width: 206px;
+  height: 206px;
+  border: 1.5px solid none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--gold);
+  /* Enters from above; delay staggered below content wrappers */
+  animation: fadeDown 0.8s ease both;
+}
+
+/* ── Brand name — spaced-out uppercase label below the logo */
+.brandName {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 36px;
+  animation: fadeDown 0.9s 0.1s ease both;
+}
+
+/* ── Main headline — large Cormorant italic mixed with regular */
+.heroHeadline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 52px); /* fluid between mobile and desktop */
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 24px;
+  animation: fadeDown 1s 0.2s ease both;
+}
+
+/* Italic portion of the headline rendered in lighter gold */
+.heroHeadline em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+/* ── Thin horizontal gold rule between headline and sub-copy */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 28px;
+  animation: scaleIn 0.8s 0.4s ease both; /* expands from centre */
+}
+
+/* ── Sub-copy paragraph */
+.heroSub {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 52px;
+  line-height: 1.9;
+  animation: fadeDown 1s 0.35s ease both;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Scroll CTA — ghost button that calls the form section into view */
+.scrollCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  cursor: pointer;
+  background: none;
+  border: none;
+  animation: fadeDown 1s 0.55s ease both;
+  transition: opacity 0.3s;
+  margin-bottom: 52px;
+}
+
+.scrollCta:hover {
+  opacity: 0.65;
+}
+
+/* Bouncing arrow icon inside the CTA button */
+.scrollCta svg {
+  animation: bounce 2s 1.5s ease-in-out infinite;
+}
